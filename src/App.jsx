@@ -9,6 +9,7 @@ import Email from './assets/email.png'
 import Download from './assets/download.png'
 import badgeAWS_SolutionsArchitect from './assets/aws-certified-solutions-architect-associate.png'
 import badgeTerraformAssociate from './assets/hashicorp-certified-terraform-associate-004.png'
+import badgeDockerEssentials from './assets/docker-essentials-a-developer-introduction.png'
 import badgeAWS_WellArchitected from './assets/well-architected-proficient.png'
 import badgeISAQB_SoftwareArchitect from './assets/isaqb-certified-professional-for-software-architecture-foundation-level.png'
 import badgeOracleJavaEE5 from './assets/oracle-certified-professional-java-ee-5-web-component-developer-jpn.png'
@@ -164,6 +165,12 @@ function App() {
             </div>
             <div className="flex-item-badges-text">
                 <p>HashiCorp Certified: Terraform Associate</p>
+            </div>
+            <div className="flex-item-badges">
+                <img src={badgeDockerEssentials} className="base" width="100" height="100" alt="Badge Docker Essentials: A Developer Introduction"/>
+            </div>
+            <div className="flex-item-badges-text">
+                <p>Docker Essentials: A Developer Introduction</p>
             </div>
             <div className="flex-item-badges">
                 <img src={badgeAWS_WellArchitected} className="base" width="100" height="100" alt="Badge AWS Well-Architected Proficient"/>
