@@ -15,8 +15,9 @@ import badgeISAQB_SoftwareArchitect from './assets/isaqb-certified-professional-
 import badgeOracleJavaEE5 from './assets/oracle-certified-professional-java-ee-5-web-component-developer-jpn.png'
 import badgeOracleJavaSE7 from './assets/oracle-certified-associate-java-se-7-programmer.png'
 import badgeOMG_SysML from './assets/sysml-fundamental-model-builder.png'
-import awsStaticWebsiteArchitecture from './assets/aws_static_website_architecture.png'
+import awsCloudToDeviceOTA_ManagerArchitecture from './assets/aws_cloud_to_device_ota_manager_architecture.png'
 import awsInventoryAppArchitecture from './assets/aws_inventory_app_architecture.png'
+import awsStaticWebsiteArchitecture from './assets/aws_static_website_architecture.png'
 import './App.css'
 
 // An Amplify client is required for the backend
@@ -203,57 +204,43 @@ function App() {
                 <p>OMG-Certified Systems Modeling Professional - Model Builder - Fundamental</p>
             </div>
     	</div>
-    	<div className="flex-container-headings">
-    		<h2>Architecture Diagram of This Website</h2>
+        <div className="flex-container-headings">
+    		<h2>Cloud-to-Device OTA Manager (in progress)</h2>
     	</div>
-    	<div className="flex-container-architecture-diagram">
-    		<div className="flex-item-architecture-diagram">
-    			<img src={awsStaticWebsiteArchitecture} className="base" width="500" height="500" alt="Diagram AWS Static Website Architecture" />
+    	<div className="ota-flex-container-architecture-diagram">
+    		<div className="flex-item-architecture-diagram-text">
+                <p>
+                    <strong>Project Background &amp; Objective</strong><br />
+                    Modern connected devices, whether in IoT applications or modern vehicles, 
+                    require regular bug fixes, security patches, and the rollout of new features
+                    to remain reliable and secure. The Cloud-to-Device OTA Manager project enables
+                    this capability by utilizing scalable and secure AWS cloud services. In this
+                    project, I combine my vast knowledge in automotive systems engineering with
+                    my skills in cloud engineering.
+                </p>
+            </div>
+            <div className="flex-item-architecture-diagram">
+    			<img src={awsCloudToDeviceOTA_ManagerArchitecture} className="base" alt="Diagram Cloud-to-Device OTA Manager" />
     		</div>
             <div className="flex-item-architecture-diagram-text">
                 <p>
                     <strong>Diagram Description</strong><br />
-                    This diagram illustrates the serverless architecture powering this website. The frontend is
-                    built with React and Vite (HTML, CSS, JavaScript). Upon pushing source code to GitHub, AWS
-                    Amplify Hosting automatically triggers a managed CI/CD pipeline to build the application, deploy
-                    the static assets, and distribute them globally with low latency. Amazon Route 53 handles DNS
-                    management for the custom domain, backed by automated SSL/TLS encryption managed via AWS
-                    Certificate Manager (ACM). For the dynamic backend component, the user's browser securely
-                    communicates via HTTPS/GraphQL directly with AWS AppSync. To minimize operational overhead and
-                    completely eliminate cold starts, AWS AppSync utilizes direct JavaScript data source resolvers
-                    to interact natively with Amazon DynamoDB, where the global visitor counter is transactionally
-                    managed and stored.
+                    The device, represented by a Raspberry Pi running a headless Raspberry Pi OS (Linux),
+                    first queries the DNS server (Amazon Route 53) to resolve the domain name into an IP
+                    address for Amazon CloudFront. Next, it sends an HTTPS request to CloudFront to check
+                    for available updates. CloudFront, together with AWS WAF, inspects the incoming request
+                    for security violations. If no violations are detected, CloudFront forwards the valid
+                    request to the VPC's Internet Gateway, which translates the public IP into a private
+                    IP and routes the traffic to the Application Load Balancer. The Application Load
+                    Balancer distributes the request to an OTA Docker container running on Amazon ECS
+                    Fargate in either Availability Zone 1 or 2. The container validates the request and
+                    compares the current firmware version against the device status stored in Amazon
+                    DynamoDB. If an update is available and the request is valid, the container returns
+                    the update ID and download details to the Raspberry Pi, which then securely fetches
+                    the KMS-encrypted firmware package via CloudFront from Amazon S3.
                 </p>          
             </div>
     	</div>
-        <div className="flex-container-headings">
-            <h3>Design Decisions (This Website)</h3>
-        </div>
-        <div className="flex-container-design-decisions">
-            <p>Why choosing AWS Amplify instead of other solutions?</p>
-            <ul>
-                <li>
-                    <strong>Cost Optimization:</strong> Leveraged a 100% serverless stack (Amplify Hosting & Amazon 
-                    DynamoDB) that automatically scales to zero when idle, keeping operations securely within
-                    the AWS Free Tier.
-                </li>
-                <li> 
-                    <strong>Security & Privacy:</strong> Enforced data-in-transit encryption across the global
-                    network by deploying Amazon CloudFront paired with an SSL/TLS certificate from AWS
-                    Certificate Manager.
-                </li>
-                <li>
-                    <strong>Performance Efficiency:</strong> Utilized CloudFront's Global Edge Network to cache static
-                    assets close to end-users, minimizing latency and reducing backend load. 
-                </li>
-                <li>
-                    <strong>Minimal Maintenance Overhead:</strong> Transitioning from traditional infrastructure
-                    (like virtual machines or EC2 instances) to an entirely serverless architecture eliminates
-                    the need for operating system patching, server provisioning, and manual scaling configurations.
-                    This allows a shift in focus from infrastructure maintenance to application value.
-                </li>
-            </ul>   
-        </div>
         <div className="flex-container-headings">
             <h2>Serverless Inventory App with Terraform & GitHub Actions</h2>
         </div>
@@ -307,6 +294,57 @@ function App() {
                     <strong>Serverless CRUD Architecture:</strong> Using Amazon API Gateway, AWS Lambda, and DynamoDB (Pay-Per-Request) ensures a highly scalable, zero-maintenance backend that incurs $0 cost when idle.
                 </li>
             </ul>
+        </div>
+        <div className="flex-container-headings">
+    		<h2>Architecture Diagram of This Website</h2>
+    	</div>
+    	<div className="flex-container-architecture-diagram">
+    		<div className="flex-item-architecture-diagram">
+    			<img src={awsStaticWebsiteArchitecture} className="base" width="500" height="500" alt="Diagram AWS Static Website Architecture" />
+    		</div>
+            <div className="flex-item-architecture-diagram-text">
+                <p>
+                    <strong>Diagram Description</strong><br />
+                    This diagram illustrates the serverless architecture powering this website. The frontend is
+                    built with React and Vite (HTML, CSS, JavaScript). Upon pushing source code to GitHub, AWS
+                    Amplify Hosting automatically triggers a managed CI/CD pipeline to build the application, deploy
+                    the static assets, and distribute them globally with low latency. Amazon Route 53 handles DNS
+                    management for the custom domain, backed by automated SSL/TLS encryption managed via AWS
+                    Certificate Manager (ACM). For the dynamic backend component, the user's browser securely
+                    communicates via HTTPS/GraphQL directly with AWS AppSync. To minimize operational overhead and
+                    completely eliminate cold starts, AWS AppSync utilizes direct JavaScript data source resolvers
+                    to interact natively with Amazon DynamoDB, where the global visitor counter is transactionally
+                    managed and stored.
+                </p>          
+            </div>
+    	</div>
+        <div className="flex-container-headings">
+            <h3>Design Decisions (This Website)</h3>
+        </div>
+        <div className="flex-container-design-decisions">
+            <p>Why choosing AWS Amplify instead of other solutions?</p>
+            <ul>
+                <li>
+                    <strong>Cost Optimization:</strong> Leveraged a 100% serverless stack (Amplify Hosting & Amazon 
+                    DynamoDB) that automatically scales to zero when idle, keeping operations securely within
+                    the AWS Free Tier.
+                </li>
+                <li> 
+                    <strong>Security & Privacy:</strong> Enforced data-in-transit encryption across the global
+                    network by deploying Amazon CloudFront paired with an SSL/TLS certificate from AWS
+                    Certificate Manager.
+                </li>
+                <li>
+                    <strong>Performance Efficiency:</strong> Utilized CloudFront's Global Edge Network to cache static
+                    assets close to end-users, minimizing latency and reducing backend load. 
+                </li>
+                <li>
+                    <strong>Minimal Maintenance Overhead:</strong> Transitioning from traditional infrastructure
+                    (like virtual machines or EC2 instances) to an entirely serverless architecture eliminates
+                    the need for operating system patching, server provisioning, and manual scaling configurations.
+                    This allows a shift in focus from infrastructure maintenance to application value.
+                </li>
+            </ul>   
         </div>
         <div className="flex-container-headings">
             <h2>Core Experience</h2>

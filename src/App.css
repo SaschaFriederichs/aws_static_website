@@ -140,6 +140,28 @@ h3 {
     color: var(--text-primary);
 }
 
+/* Cloud-to-Device OTA Manager Architecture diagram (Responsive!) */
+.ota-flex-container-architecture-diagram {
+    display: flex;
+    flex-direction: column; /* Statt row: setzt den Text unter das Diagramm */
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2rem;
+    background: var(--bg-surface);
+    padding: 2rem;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+.ota-flex-container-architecture-diagram img {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+
+
 /* Architecture diagram (Responsive!) */
 .flex-container-architecture-diagram {
     display: flex;
