@@ -47,28 +47,21 @@ h3 {
 
 /* Global page counter */
 .flex-container-global-counter {
-    display: inline-flex; /* Verhindert, dass die Box die volle Breite blockiert */
+    display: flex;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 153, 0, 0.1); /* Sanfter AWS Orange Schimmer */
+    background: rgba(255, 153, 0, 0.1); /* Subtle AWS orange glow */
     border: 1px solid var(--aws-orange);
-    padding: 0.5rem 1.25rem;
-    border-radius: 50px;
-    margin-bottom: 2rem;
+    padding: 0.5rem 1.25rem;            /* Keep original inner padding */
+    border-radius: 50px;                /* Use pill shape */
+    margin: 0 10px 2rem 10px;           /* Match horizontal alignment (10px) of the hero text */
 }
 
 #counter-value {
     color: var(--aws-orange);
     font-family: monospace;
     font-size: 1.2rem;
-}
-
-.flex-container-global-counter {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
 }
 
 /* Contact buttons */
@@ -99,9 +92,9 @@ h3 {
     display: flex;
     flex-direction: row;
     justify-content: flex-start; 
-    align-items: center; /* centers icons and text vertically */
+    align-items: center; /* Centers icons and text vertically */
     gap: 1rem;              
-    margin: 1.5rem 0;
+    margin: 1.5rem 10px; /* Match horizontal alignment (10px) of the hero text and counter */
     flex-wrap: wrap;                
 }
 
@@ -112,7 +105,7 @@ h3 {
     justify-content: flex-start; 
     align-items: center; /* Hält Bild und Text auf einer horizontalen Achse */
     gap: 1.5rem;              
-    margin: 1.5rem 0;
+    margin: 1.5rem 10px; /* Match horizontal alignment (10px) of the hero text and counter */
     flex-wrap: wrap;            
 }
 
@@ -148,10 +141,10 @@ h3 {
     align-items: stretch;
     gap: 2rem;
     background: var(--bg-surface);
-    padding: 2rem;
+    padding: 1rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
-    margin-bottom: 2rem;
+    margin: 0 10px 2rem 10px; /* Match 10px horizontal alignment */
 }
 
 .ota-flex-container-architecture-diagram img {
@@ -170,6 +163,7 @@ h3 {
     padding: 2rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
+    margin: 0 10px 2rem 10px; /* Match 10px horizontal alignment */
 }
 
 /* Ab Tablet/Desktop nebeneinander */
@@ -219,12 +213,12 @@ h3 {
 .flex-container-core-experience {
     display: block; /* Block-Layout für sauberen Textfluss */
     text-align: left;
-    padding: 2rem;
+    padding: 1rem;
     background: linear-gradient(180deg, var(--bg-surface), #152033); /* Edler Verlauf */
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
-    margin-bottom: 2rem;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin: 0 10px 2rem 10px; /* Match 10px horizontal alignment */
 }
 
 /* Styling for the introduction question in design decisions */
