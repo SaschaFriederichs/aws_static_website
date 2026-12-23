@@ -11,6 +11,7 @@ import badgeAWS_SolutionsArchitect from './assets/aws-certified-solutions-archit
 import badgeTerraformAssociate from './assets/hashicorp-certified-terraform-associate-004.png'
 import badgeDockerEssentials from './assets/docker-essentials-a-developer-introduction.png'
 import badgeAWS_WellArchitected from './assets/well-architected-proficient.png'
+import badgeAWS_ECS_Knowledge from './assets/aws-knowledge-amazon-ecs-training-badge.png'
 import badgeISAQB_SoftwareArchitect from './assets/isaqb-certified-professional-for-software-architecture-foundation-level.png'
 import badgeOracleJavaEE5 from './assets/oracle-certified-professional-java-ee-5-web-component-developer-jpn.png'
 import badgeOracleJavaSE7 from './assets/oracle-certified-associate-java-se-7-programmer.png'
@@ -178,6 +179,12 @@ function App() {
             </div>
             <div className="flex-item-badges-text">
                 <p>AWS Well-Architected Proficient</p>
+            </div>
+            <div className="flex-item-badges">
+                <img src={badgeAWS_ECS_Knowledge} className="base" width="100" height="100" alt="Badge AWS Knowledge: Amazon ECS - Training Badge"/>
+            </div>
+            <div className="flex-item-badges-text">
+                <p>AWS Knowledge: Amazon ECS - Training Badge</p>
             </div>
             <div className="flex-item-badges">
                 <img src={badgeISAQB_SoftwareArchitect} className="base" width="100" height="100" alt="Badge ISAQB Certified Professional for Software Architecture"/>
